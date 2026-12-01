@@ -1,0 +1,134 @@
+---
+const engagements = [
+  "Intervention rapide en Île-de-France",
+  "Diagnostic clair avant réparation",
+  "Travail propre et professionnel",
+  "Explication simple de la panne",
+  "Respect des délais",
+];
+
+const badges = [
+  { title: "Assuré", note: "Responsabilité civile professionnelle" },
+  { title: "Identité vérifiée", note: "Vérification AlloVoisins" },
+  { title: "Téléphone vérifié", note: "Vérification AlloVoisins" },
+  { title: "Entreprise vérifiée", note: "Vérification AlloVoisins" },
+  { title: "Devis à distance", note: "Par téléphone ou en vidéo" },
+];
+---
+
+<section id="engagements">
+  <div class="wrap eng-grid">
+    <div>
+      <div class="section-head">
+        <span class="kicker">Nos engagements</span>
+        <h2>Ce que vous pouvez attendre d'une intervention</h2>
+      </div>
+      <ul class="eng-list">
+        {engagements.map((e) => (
+          <li>{e}</li>
+        ))}
+      </ul>
+    </div>
+
+    <ul class="badges">
+      {badges.map((b) => (
+        <li class="badge">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+            <path d="M12 3 L20 6 V12 C20 16.5 16.5 20 12 21 C7.5 20 4 16.5 4 12 V6 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M8.5 12.2 L11 14.7 L15.8 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <strong>{b.title}</strong>
+            <span class="tag-mono">{b.note}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .eng-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px 48px;
+    align-items: start;
+  }
+
+  .eng-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 1.02rem;
+  }
+
+  .eng-list li {
+    padding-left: 28px;
+    position: relative;
+  }
+
+  .eng-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+
+  .badges {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--ink);
+    border: 1.5px solid var(--ink);
+  }
+
+  .badge {
+    background: var(--paper-raised);
+    padding: 16px 18px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .badge svg {
+    color: var(--blueprint);
+    flex-shrink: 0;
+  }
+
+  .badge div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .badge strong {
+    font-size: 0.98rem;
+    color: var(--ink);
+  }
+
+  @media (min-width: 560px) {
+    .badges {
+      grid-template-columns: 1fr 1fr;
+    }
+    .badge:last-child {
+      grid-column: span 2;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .eng-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .badges {
+      margin-top: 8px;
+    }
+  }
+</style>

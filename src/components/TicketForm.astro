@@ -1,7 +1,9 @@
 ---
-// Numéro WhatsApp du réparateur, format international SANS le "+".
-// TODO : remplace par le vrai numéro avant mise en ligne.
-const WHATSAPP_NUMBER = "33695758555";
+import { SITE } from "../data/site";
+import { FORM_OPTIONS } from "../data/appareils";
+
+// Numéro WhatsApp : défini dans src/data/site.ts
+const WHATSAPP_NUMBER = SITE.whatsapp;
 ---
 
 <section id="ticket">
@@ -12,7 +14,8 @@ const WHATSAPP_NUMBER = "33695758555";
       <p>
         Ce formulaire ne fait rien d'autre que préparer votre message. Une
         fois envoyé, WhatsApp s'ouvre avec la fiche déjà rédigée&nbsp;: à vous
-        de l'envoyer.
+        de l'envoyer. Dans la conversation, vous pourrez ajouter photos ou
+        vidéo de la panne&nbsp;: le devis se fait par téléphone ou en vidéo.
       </p>
     </div>
 
@@ -42,13 +45,7 @@ const WHATSAPP_NUMBER = "33695758555";
           <label for="appareil">Type d'appareil</label>
           <select id="appareil" name="appareil" required>
             <option value="">Sélectionner…</option>
-            <option>Lave-linge</option>
-            <option>Réfrigérateur / congélateur</option>
-            <option>Four</option>
-            <option>Plaque de cuisson</option>
-            <option>Lave-vaisselle</option>
-            <option>Sèche-linge</option>
-            <option>Hotte</option>
+            {FORM_OPTIONS.map((o) => <option>{o}</option>)}
             <option>Autre</option>
           </select>
         </div>
@@ -75,6 +72,12 @@ const WHATSAPP_NUMBER = "33695758555";
         <div class="field field-wide">
           <label for="creneau">Créneau préféré (optionnel)</label>
           <input id="creneau" name="creneau" type="text" placeholder="Ex. mardi ou jeudi après-midi" />
+        </div>
+
+        <!-- Honeypot anti-spam : invisible pour les humains, rempli par les bots -->
+        <div class="hp" aria-hidden="true">
+          <label for="website">Ne pas remplir ce champ</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
         </div>
 
         <div class="field-wide ticket-submit">
@@ -114,6 +117,10 @@ const WHATSAPP_NUMBER = "33695758555";
     }
 
     const data = new FormData(form);
+
+    // Honeypot rempli = bot : on ignore silencieusement la soumission.
+    if (data.get("website")) return;
+
     const nom = data.get("nom");
     const tel = data.get("tel");
     const ville = data.get("ville");
@@ -227,6 +234,14 @@ const WHATSAPP_NUMBER = "33695758555";
   .ticket-note {
     font-size: 0.86rem;
     color: var(--ink-soft);
+  }
+
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 
 </style>

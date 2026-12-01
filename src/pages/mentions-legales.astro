@@ -3,11 +3,16 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import WhatsAppFloat from "../components/WhatsAppFloat.astro";
+import { SITE, isPlaceholder } from "../data/site";
+
+// Affiche la valeur, ou un repère visible si elle n'est pas encore renseignée.
+const show = (v: string) => (isPlaceholder(v) ? null : v);
 ---
 
 <Layout
-  title="Mentions légales — Ibrahima Électroménager"
-  description="Mentions légales du site Ibrahima Électroménager, réparateur d'électroménager à domicile en Île-de-France."
+  title={`Mentions légales — ${SITE.name}`}
+  description={`Mentions légales du site ${SITE.name}, réparateur d'électroménager à domicile en Île-de-France.`}
+  schema={false}
 >
   <Header />
   <main>
@@ -20,30 +25,51 @@ import WhatsAppFloat from "../components/WhatsAppFloat.astro";
 
         <div class="legal-body">
           <p class="todo-note">
-            À compléter avant mise en ligne : les champs entre crochets sont
-            des exemples à remplacer par les informations réelles de
-            l'entreprise.
+            À compléter avant mise en ligne : les repères
+            <mark class="ph">À_REMPLIR</mark> et « à vérifier » sont des
+            informations à confirmer par l'exploitant. Supprimer ce bandeau
+            une fois la page finalisée.
           </p>
 
           <h2>Éditeur du site</h2>
           <p>
-            Le présent site est édité par [Prénom Nom / raison sociale],
-            entrepreneur individuel, réparateur d'électroménager à domicile.
+            Le présent site est édité par {SITE.legalName},
+            {SITE.legalForm.toLowerCase()}, sous le nom commercial
+            « {SITE.name} », réparateur d'électroménager à domicile.
           </p>
           <ul>
-            <li>Adresse : [adresse complète, ou ville si activité itinérante]</li>
-            <li>SIRET : [numéro SIRET]</li>
-            <li>Téléphone : [numéro de téléphone]</li>
-            <li>E-mail : [adresse e-mail de contact]</li>
+            <li>
+              Adresse : {show(SITE.address) ?? <mark class="ph">À_REMPLIR : adresse complète</mark>}
+              ({SITE.city}, {SITE.department})
+            </li>
+            <li>
+              SIRET : {SITE.siret}
+              <mark class="check">à vérifier sur annuaire-entreprises.data.gouv.fr</mark>
+            </li>
+            <li>
+              Téléphone : <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>
+            </li>
+            <li>
+              E-mail : {show(SITE.email) ?? <mark class="ph">À_REMPLIR : adresse e-mail</mark>}
+            </li>
           </ul>
 
           <h2>Directeur de la publication</h2>
-          <p>[Prénom Nom], en qualité d'exploitant individuel de l'activité.</p>
+          <p>{SITE.legalName}, en qualité d'exploitant individuel de l'activité.</p>
+
+          <h2>Assurance</h2>
+          <p>
+            {SITE.insurance}.
+            {show(SITE.insurer)
+              ? ` Assureur : ${SITE.insurer}.`
+              : null}
+            {!show(SITE.insurer) && <mark class="ph">À_REMPLIR : nom de l'assureur</mark>}
+          </p>
 
           <h2>Hébergement</h2>
           <p>
-            Le site est hébergé par [nom de l'hébergeur], [adresse de
-            l'hébergeur].
+            Le site est hébergé par {SITE.hosting.name}, {SITE.hosting.address}
+            <mark class="check">adresse à vérifier sur le site officiel de l'hébergeur</mark>.
           </p>
 
           <h2>Propriété intellectuelle</h2>
@@ -62,6 +88,17 @@ import WhatsAppFloat from "../components/WhatsAppFloat.astro";
             qui suivent sont ensuite soumis à la politique de
             confidentialité de WhatsApp / Meta. Aucune donnée saisie dans le
             formulaire n'est stockée par ce site.
+          </p>
+
+          <h2>Médiation de la consommation</h2>
+          <p>
+            Conformément au Code de la consommation, le client consommateur
+            peut recourir gratuitement à un médiateur de la consommation en
+            cas de litige.
+            {show(SITE.mediator)
+              ? ` Médiateur : ${SITE.mediator}.`
+              : null}
+            {!show(SITE.mediator) && <mark class="ph">À_REMPLIR : nom, adresse et site web du médiateur</mark>}
           </p>
 
           <h2>Litiges</h2>
@@ -116,6 +153,26 @@ import WhatsAppFloat from "../components/WhatsAppFloat.astro";
     padding: 12px 16px;
     border-radius: 2px;
     margin-bottom: 32px;
+  }
+
+  mark.ph {
+    background: var(--amber);
+    color: var(--amber-ink);
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+
+  mark.check {
+    background: transparent;
+    color: var(--amber-ink);
+    border: 1px dashed var(--amber-ink);
+    padding: 0 6px;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    margin-left: 4px;
   }
 
   .back-link {

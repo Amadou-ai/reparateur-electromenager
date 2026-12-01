@@ -1,4 +1,6 @@
 ---
+import { SITE } from "../data/site";
+
 const nav = [
   { href: "#services", label: "Ce qu'on répare" },
   { href: "#comment-ca-marche", label: "Comment ça marche" },
@@ -18,7 +20,7 @@ const nav = [
         <path d="M6 5.5 H24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
       </svg>
       <span>
-        Ibrahima <strong>Électroménager</strong>
+        {SITE.brandFirst} <strong>{SITE.brandRest}</strong>
       </span>
     </a>
 

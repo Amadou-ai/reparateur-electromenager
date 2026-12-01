@@ -1,41 +1,29 @@
 ---
-const faqs = [
-  {
-    q: "Le devis est-il vraiment gratuit ?",
-    r: "Oui. Le diagnostic et l'estimation du prix sont communiqués avant tout déplacement facturé, directement dans la conversation WhatsApp.",
-  },
-  {
-    q: "Intervenez-vous le week-end ?",
-    r: "Selon les disponibilités. Indiquez votre créneau préféré dans la fiche, il sera confirmé ou ajusté par message.",
-  },
-  {
-    q: "Faut-il fournir la pièce détachée ?",
-    r: "Non, dans la majorité des cas la pièce est apportée directement. Elle peut être facturée en plus de l'intervention si besoin.",
-  },
-  {
-    q: "Que se passe-t-il si l'appareil n'est pas réparable ?",
-    r: "Le déplacement et le diagnostic restent dus, mais aucune réparation n'est facturée si elle n'est pas réalisée.",
-  },
-];
+import { FAQ } from "../data/faq";
+
+// Les questions dont la réponse n'est pas encore rédigée (null) sont masquées.
+const faqs = FAQ.filter((f) => f.a);
 ---
 
-<section id="faq">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">Questions fréquentes</span>
-      <h2>Avant d'envoyer votre fiche</h2>
-    </div>
+{faqs.length > 0 && (
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Questions fréquentes</span>
+        <h2>Avant d'envoyer votre fiche</h2>
+      </div>
 
-    <div class="faq-list">
-      {faqs.map((f) => (
-        <details class="faq-item">
-          <summary>{f.q}</summary>
-          <p>{f.r}</p>
-        </details>
-      ))}
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+)}
 
 <style>
   .faq-list {

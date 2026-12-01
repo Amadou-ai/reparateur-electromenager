@@ -1,36 +1,7 @@
 ---
-const appliances = [
-  {
-    name: "Lave-linge",
-    detail: "Essorage, vidange, bruit anormal, panne électrique",
-    icon: "washer",
-  },
-  {
-    name: "Réfrigérateur & congélateur",
-    detail: "Ne refroidit plus, givre excessif, fuite",
-    icon: "fridge",
-  },
-  {
-    name: "Four & plaque de cuisson",
-    detail: "Chauffe irrégulière, résistance, allumage",
-    icon: "oven",
-  },
-  {
-    name: "Lave-vaisselle",
-    detail: "Vidange bloquée, fuite, ne démarre plus",
-    icon: "dishwasher",
-  },
-  {
-    name: "Sèche-linge",
-    detail: "Ne chauffe plus, tambour bloqué, filtre",
-    icon: "dryer",
-  },
-  {
-    name: "Hotte & petit électroménager",
-    detail: "Moteur, éclairage, autres pannes du quotidien",
-    icon: "hood",
-  },
-];
+import { APPAREILS } from "../data/appareils";
+
+const appliances = APPAREILS;
 ---
 
 <section id="services">
@@ -73,10 +44,10 @@ const appliances = [
 
     <div class="section-head">
       <span class="kicker">Ce qu'on répare</span>
-      <h2>Toutes marques, tous appareils</h2>
+      <h2>Les appareils du quotidien, toutes marques</h2>
       <p>
-        Si ça se branche et que ça vous rend service tous les jours, on sait
-        probablement le réparer. Voici les pannes les plus fréquentes.
+        Dépannage et installation à domicile sur ces cinq familles
+        d'appareils. Voici les pannes les plus fréquentes.
       </p>
     </div>
 
@@ -125,13 +96,6 @@ const appliances = [
                 <circle cx="24" cy="27" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/>
                 <path d="M19 27a5 5 0 0 1 10 0" fill="none" stroke="currentColor" stroke-width="1.2"/>
                 <circle cx="12" cy="11" r="1.4" fill="currentColor"/>
-              </>
-            )}
-            {a.icon === "hood" && (
-              <>
-                <path d="M8 12 L40 12 L32 24 L16 24 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
-                <line x1="24" y1="24" x2="24" y2="38" stroke="currentColor" stroke-width="1.6"/>
-                <line x1="16" y1="38" x2="32" y2="38" stroke="currentColor" stroke-width="1.6"/>
               </>
             )}
           </svg>
@@ -219,6 +183,13 @@ const appliances = [
   @media (min-width: 860px) {
     .services-grid {
       grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* 5 cartes : la dernière s'étend pour ne pas laisser de case vide */
+  @media (min-width: 560px) {
+    .service-card:last-child {
+      grid-column: span 2;
     }
   }
 

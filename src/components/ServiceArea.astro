@@ -1,4 +1,6 @@
 ---
+import { SITE } from "../data/site";
+
 const departements = [
   "75 — Paris",
   "92 — Hauts-de-Seine",
@@ -17,8 +19,8 @@ const departements = [
       <span class="kicker">Zone d'intervention</span>
       <h2>Un technicien mobile dans toute l'Île-de-France</h2>
       <p>
-        Basé en petite couronne, le déplacement est possible dans les huit
-        départements franciliens. Indiquez votre ville dans la fiche
+        Basé à {SITE.city} ({SITE.department}), le technicien intervient dans
+        toute l'{SITE.region}. Indiquez votre ville dans la fiche
         d'intervention pour confirmer un créneau.
       </p>
     </div>

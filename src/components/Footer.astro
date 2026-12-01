@@ -1,11 +1,13 @@
 ---
+import { SITE, isPlaceholder } from "../data/site";
+
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <span class="tag-mono">Ibrahima Électroménager</span>
+      <span class="tag-mono">{SITE.name}</span>
       <p class="foot-lede">
         Réparation d'électroménager à domicile, toutes marques, en
         Île-de-France.
@@ -14,25 +16,32 @@ const year = new Date().getFullYear();
 
     <div class="foot-col">
       <h4>Contact</h4>
-      <p><a href="tel:+33600000000">06 95 75 85 55</a></p>
-      <p><a href="https://wa.me/33695758555" target="_blank" rel="noopener">WhatsApp direct</a></p>
+      <p><a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a></p>
+      <p><a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp direct</a></p>
+      {!isPlaceholder(SITE.email) && <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>}
+      {!isPlaceholder(SITE.google.profileUrl) && (<p><a href={SITE.google.profileUrl} target="_blank" rel="noopener noreferrer">Profil Google</a></p>)}
+      {!isPlaceholder(SITE.google.reviewUrl) && (<p><a href={SITE.google.reviewUrl} target="_blank" rel="noopener noreferrer">Laisser un avis Google</a></p>)}
     </div>
 
     <div class="foot-col">
       <h4>Horaires</h4>
-      <p>Lun. – Sam. : 8h – 19h</p>
-      <p>Réponse WhatsApp sous 24h</p>
+      <p>Disponibilité : {SITE.hours.label}</p>
+      <p>
+        Réponse moyenne : {SITE.allovoisins.responseMinutes} min
+        (sur AlloVoisins)
+      </p>
     </div>
 
     <div class="foot-col">
       <h4>Zone</h4>
-      <p>Paris et petite/grande couronne</p>
+      <p>Basé à {SITE.city} ({SITE.department})</p>
+      <p>Intervention dans toute l'{SITE.region}</p>
       <p>75 · 92 · 93 · 94 · 78 · 91 · 95 · 77</p>
     </div>
   </div>
 
   <div class="wrap footer-bottom">
-    <span>© {year} Ibrahima Électroménager — artisan indépendant.</span>
+    <span>© {year} {SITE.name} — artisan indépendant.</span>
     <a href="/mentions-legales">Mentions légales</a>
   </div>
 </footer>

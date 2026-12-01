@@ -1,0 +1,102 @@
+---
+import { SITE, fmt } from "../data/site";
+
+const av = SITE.allovoisins;
+const stats = [
+  { value: `${av.rating}/5`, label: `Note moyenne sur ${fmt(av.reviewCount)} avis` },
+  { value: fmt(av.reviewCount), label: "Avis clients" },
+  { value: fmt(av.connections), label: "Mises en relation" },
+  { value: `${av.responseMinutes} min`, label: "Délai de réponse moyen aux messages" },
+];
+---
+
+<section class="proof" aria-label="Avis et chiffres issus d'AlloVoisins">
+  <div class="wrap">
+    <div class="proof-sheet sheet">
+      <dl class="proof-grid">
+        {stats.map((s) => (
+          <div class="proof-cell">
+            <dt>{s.label}</dt>
+            <dd>{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="proof-foot">
+        <span class="tag-mono">Source : AlloVoisins, au {av.asOf}</span>
+        <a href={av.profileUrl} target="_blank" rel="noopener noreferrer">
+          Voir le profil sur AlloVoisins
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proof {
+    padding: 0 0 56px;
+    border-top: none;
+  }
+
+  .proof-sheet {
+    padding: 0;
+  }
+
+  .proof-grid {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--ink);
+  }
+
+  .proof-cell {
+    background: var(--paper-raised);
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .proof-cell dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 7vw, 2.8rem);
+    line-height: 1;
+    color: var(--blueprint);
+  }
+
+  .proof-cell dt {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    line-height: 1.3;
+  }
+
+  .proof-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 12px 18px;
+    border-top: 1.5px solid var(--ink);
+    font-size: 0.88rem;
+  }
+
+  .proof-foot a {
+    color: var(--blueprint);
+    font-weight: 600;
+  }
+
+  @media (min-width: 760px) {
+    .proof {
+      padding-bottom: 72px;
+    }
+    .proof-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .proof-cell {
+      padding: 26px 24px;
+    }
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+import { REALISATIONS } from "../data/realisations";
+
+// Seules les entrées avec une image sont affichées.
+// Sans aucune image, toute la section disparaît.
+const items = REALISATIONS.filter((r) => r.image);
+---
+
+{items.length > 0 && (
+  <section id="realisations">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Réalisations</span>
+        <h2>Quelques interventions récentes</h2>
+      </div>
+
+      <ul class="real-grid">
+        {items.map((r) => (
+          <li class="real-card">
+            <img
+              src={r.image}
+              alt={r.caption}
+              width={r.width ?? 800}
+              height={r.height ?? 600}
+              loading="lazy"
+            />
+            <span class="tag-mono">{r.caption}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .real-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .real-card {
+    margin: 0;
+    padding: 10px 10px 14px;
+    background: var(--paper-raised);
+    border: 1.5px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .real-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+
+  .real-card .tag-mono {
+    padding: 0 4px;
+  }
+
+  @media (min-width: 560px) {
+    .real-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .real-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+  }
+</style>

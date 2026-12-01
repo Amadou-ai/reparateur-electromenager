@@ -1,60 +1,185 @@
 ---
-const avis = [
-  {
-    nom: "Camille, Vincennes (94)",
-    appareil: "Lave-linge Bosch",
-    texte:
-      "Contact pris sur WhatsApp le matin, intervention l'après-midi même. La panne d'essorage était réglée en moins d'une heure.",
-  },
-  {
-    nom: "Karim, Paris 19e",
-    appareil: "Réfrigérateur Samsung",
-    texte:
-      "Diagnostic clair envoyé par message avant même le rendez-vous, avec le prix annoncé à l'avance. Aucune mauvaise surprise.",
-  },
-  {
-    nom: "Élise, Montreuil (93)",
-    appareil: "Four Whirlpool",
-    texte:
-      "Très pratique de tout gérer par messages plutôt que par téléphone. Le technicien a apporté la pièce directement.",
-  },
-];
+import { SITE, fmt, isPlaceholder} from "../data/site";
+import { AVIS, AVIS_PLACEHOLDER } from "../data/avis";
+
+const av = SITE.allovoisins;
+const g = SITE.google;
+const hasGoogleProfile = !isPlaceholder(g.profileUrl);
+const hasGoogleReview = !isPlaceholder(g.reviewUrl);
+
+// Seuls les avis dont le texte a été collé (mot pour mot) sont affichés.
+const avisAffiches = AVIS.filter(
+  (a) => a.texte && a.texte.trim() !== "" && a.texte !== AVIS_PLACEHOLDER,
+);
 ---
 
 <section id="avis">
   <div class="wrap">
     <div class="section-head">
       <span class="kicker">Avis clients</span>
-      <h2>Ce qu'en disent les foyers dépannés</h2>
+      <h2>Ce qu'en disent les clients</h2>
+      <p>
+        Avis publiés sur AlloVoisins, la plateforme où le technicien est
+        référencé.
+      </p>
     </div>
 
-    <div class="avis-grid">
-      {avis.map((a) => (
-        <figure class="avis-card">
-          <span class="stamp">Réparé</span>
-          <blockquote>{a.texte}</blockquote>
-          <figcaption>
-            <strong>{a.nom}</strong>
-            <span class="tag-mono">{a.appareil}</span>
-          </figcaption>
-        </figure>
-      ))}
+    <div class="summary sheet">
+      <div class="summary-score">
+        <span class="score">{av.rating}<small>/5</small></span>
+        <span class="tag-mono">sur {fmt(av.reviewCount)} avis</span>
+
+        <ul class="bars" aria-label="Répartition des notes">
+          {av.distribution.map((d) => (
+            <li>
+              <span class="tag-mono">{d.stars} ★</span>
+              <span class="bar"><span class="fill" style={`width:${d.pct}%`}></span></span>
+              <span class="tag-mono">{d.pct} %</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="summary-side">
+        <h3>Compliments reçus</h3>
+        <ul class="pills">
+          {av.compliments.map((c) => (
+            <li>{c.label} <strong>{c.count}</strong></li>
+          ))}
+        </ul>
+        <p class="source tag-mono">Source : AlloVoisins, au {av.asOf}</p>
+        <div class="actions">
+          <a class="btn btn-ghost" href={av.reviewsUrl} target="_blank" rel="noopener noreferrer">
+            Voir les {fmt(av.reviewCount)} avis
+          </a>
+          {hasGoogleProfile && (
+            <a class="btn btn-ghost" href={g.profileUrl} target="_blank" rel="noopener noreferrer">
+              Voir notre profil Google
+            </a>
+          )}
+          {hasGoogleReview && (
+            <a class="btn btn-primary" href={g.reviewUrl} target="_blank" rel="noopener noreferrer">
+              Laisser un avis Google
+            </a>
+          )}
+        </div>
+      </div>
     </div>
+
+    {avisAffiches.length > 0 && (
+      <div class="avis-grid">
+        {avisAffiches.map((a) => (
+          <figure class="avis-card">
+            <span class="stamp">Avis AlloVoisins</span>
+            <blockquote>{a.texte}</blockquote>
+            <figcaption>
+              <strong>{a.auteur}</strong>
+              <span class="tag-mono">{a.note}/5 · {a.date} · {a.compliment}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
   </div>
 </section>
 
 <style>
+  .summary {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 28px 22px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .score {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--blueprint);
+  }
+
+  .score small {
+    font-size: 1.6rem;
+    color: var(--ink-soft);
+  }
+
+  .bars {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 320px;
+  }
+
+  .bars li {
+    display: grid;
+    grid-template-columns: 34px 1fr 40px;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .bar {
+    height: 8px;
+    background: var(--line);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .fill {
+    display: block;
+    height: 100%;
+    background: var(--amber);
+  }
+
+  .summary-side h3 {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .pills {
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pills li {
+    font-size: 0.88rem;
+    padding: 6px 12px;
+    border: 1.4px solid var(--line-strong);
+    border-radius: 2px;
+    background: var(--paper);
+  }
+
+  .pills strong {
+    margin-left: 6px;
+    color: var(--blueprint);
+    font-family: var(--font-mono);
+  }
+
+  .source {
+    margin-bottom: 14px;
+  }
+
   .avis-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 20px;
-  }
-
-  @media (min-width: 860px) {
-    .avis-grid {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
+    margin-top: 28px;
   }
 
   .avis-card {
@@ -67,24 +192,24 @@ const avis = [
 
   .stamp {
     position: absolute;
-    top: 20px;
-    right: 22px;
+    top: 14px;
+    right: 18px;
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 0.04em;
     color: var(--green);
     border: 1.4px solid var(--green);
     border-radius: 2px;
     padding: 2px 8px;
-    transform: rotate(6deg);
+    transform: rotate(4deg);
   }
 
   blockquote {
-    margin: 0 0 20px;
+    margin: 18px 0 20px;
     font-size: 1.02rem;
     color: var(--ink);
     line-height: 1.55;
-    max-width: 34ch;
+    max-width: 38ch;
   }
 
   figcaption {
@@ -98,4 +223,15 @@ const avis = [
     color: var(--ink-soft);
   }
 
+  @media (min-width: 860px) {
+    .summary {
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      padding: 36px 40px;
+    }
+    .avis-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+  }
 </style>

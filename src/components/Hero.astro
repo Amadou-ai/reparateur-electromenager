@@ -1,4 +1,6 @@
 ---
+import { SITE } from "../data/site";
+
 const dossier = "N° DE FICHE — " + new Date().getFullYear() + "-IDF";
 ---
 
@@ -8,36 +10,40 @@ const dossier = "N° DE FICHE — " + new Date().getFullYear() + "-IDF";
       <span class="tag-mono">{dossier}</span>
       <h1>
         Une panne d'électroménager ?<br />
-        On répare chez vous, sous 24&nbsp;h.
+        On vient chez vous, partout en Île-de-France.
       </h1>
       <p class="lede">
-        Lave-linge, réfrigérateur, four, lave-vaisselle, sèche-linge&nbsp;:
-        toutes marques, tous modèles. Un technicien se déplace directement
-        chez vous, partout en Île-de-France.
+        Lave-linge, lave-vaisselle, sèche-linge, four et plaque, réfrigérateur&nbsp;:
+        toutes marques. Technicien basé à {SITE.city} ({SITE.department}),
+        intervention possible dans la journée selon disponibilité.
+      </p>
+      <p class="lede lede-wa">
+        Envoyez photos ou vidéo de la panne sur WhatsApp&nbsp;: devis par
+        téléphone ou en vidéo.
       </p>
 
       <div class="hero-actions">
         <a href="#ticket" class="btn btn-primary">Décrire ma panne</a>
-        <a href="tel:+33600000000" class="btn btn-ghost">Appeler le technicien</a>
+        <a href={`tel:${SITE.phoneTel}`} class="btn btn-ghost">Appeler le technicien</a>
       </div>
 
       <ul class="hero-checks">
-        <li>Devis gratuit avant intervention</li>
-        <li>Toutes marques, tous appareils</li>
-        <li>Déplacement dans tout l'IDF</li>
+        <li>Devis par téléphone ou en vidéo</li>
+        <li>Diagnostic clair avant réparation</li>
+        <li>Déplacement dans toute l'Île-de-France</li>
       </ul>
     </div>
 
     <div class="hero-figure">
       <figure class="photo-sheet sheet">
         <img
-          src="/images/technicien-reparation.png"
-          alt="Technicien Ibrahima Électroménager agenouillé, en train de réparer un lave-linge ouvert à domicile"
+          src={SITE.heroImage.src}
+          alt={SITE.heroImage.alt}
           loading="eager"
-          width="850"
-          height="523"
+          width={SITE.heroImage.width}
+          height={SITE.heroImage.height}
         />
-        <figcaption class="tag-mono">Intervention en cours — lave-linge</figcaption>
+        <figcaption class="tag-mono">{SITE.heroImage.caption}</figcaption>
       </figure>
     </div>
   </div>
@@ -45,8 +51,8 @@ const dossier = "N° DE FICHE — " + new Date().getFullYear() + "-IDF";
 
 <style>
   .hero {
-    padding-top: 64px;
-    padding-bottom: 88px;
+    padding-top: 40px;
+    padding-bottom: 48px;
     overflow: hidden;
   }
 
@@ -76,6 +82,11 @@ const dossier = "N° DE FICHE — " + new Date().getFullYear() + "-IDF";
     max-width: 46ch;
     font-size: 1.12rem;
     color: var(--ink-soft);
+  }
+
+  .lede-wa {
+    margin-top: 12px;
+    font-size: 1rem;
   }
 
   .hero-actions {
