@@ -8,11 +8,6 @@ export const PLACEHOLDER = "À_REMPLIR";
 export const isPlaceholder = (v: string) => v.startsWith(PLACEHOLDER);
 
 export const SITE = {
-  // ⚠️ NOM COMMERCIAL — POINT À TRANCHER.
-  // Sur AlloVoisins, le réparateur apparaît comme "Diarra Services"
-  // (Diarra Ibrahima). Un client qui passe d'un nom à l'autre peut douter
-  // que ce soit la même personne, et la page légale doit afficher le nom
-  // exact de l'entreprise. Pour changer de nom : modifie ces 3 lignes.
   name: "Diarra Services",
   brandFirst: "Diarra",
   brandRest: "Services",
@@ -80,10 +75,10 @@ export const SITE = {
 
   google: {
     // Lien du profil : Google Maps > ton établissement > Partager > Copier le lien
-    profileUrl: "https://share.google/ncAytVy7EnrT0qRZ3",
+    profileUrl: "https://maps.app.goo.gl/oocyGzxLBETtS6xM6",
     // Lien direct "laisser un avis" : Google Business Profile > Demander des avis
     // > copier le lien (du type https://g.page/r/XXXX/review)
-    reviewUrl: "https://share.google/ncAytVy7EnrT0qRZ3",
+    reviewUrl: "https://maps.app.goo.gl/oocyGzxLBETtS6xM6",
   },
 
   // Données publiques du profil AlloVoisins (instantané daté)
